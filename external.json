@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "name": "aardwolfclientpackage",
+      "git": "https://github.com/fiendish/aardwolfclientpackage.git",
+      "commit": "cb32d243688846690e7f353cf05e9aecd3247e41"
+    }
+  ]
+}

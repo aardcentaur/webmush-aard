@@ -1,0 +1,68 @@
+{
+  "base": "stock-install",
+  "edition": {
+    "name": "WebMUSH Aardwolf Edition",
+    "license": "the GNU General Public License, version 3",
+    "licenseFile": "licenses\\gpl3.txt",
+    "licenseSha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "source": ""
+  },
+  "layers": [
+    {
+      "name": "Aardwolf client package",
+      "work": "the Aardwolf client package",
+      "copyright": "Copyright 2010-2020 Avi Kelman <fiendish @ Aardwolf MUD>",
+      "input": "aardwolfclientpackage",
+      "folder": "MUSHclient",
+      "add": [{ "from": "COPYING.txt", "to": "COPYING.txt" }],
+      "exclude": [
+        "licenses\\LuaJIT.txt",
+        "licenses\\Lua_OpenSSL.txt",
+        "licenses\\lua_llthreads.txt",
+        "licenses\\lua_llthreads2.txt",
+        "licenses\\NVDAControllerClient.txt",
+        "licenses\\Tolk.txt",
+        "licenses\\infozip.txt",
+        "licenses\\lsqlite3.txt",
+        "licenses\\PCRE.txt",
+        "licenses\\zlib.txt",
+        "licenses\\libpng.txt",
+        "licenses\\MD5.txt",
+        "licenses\\SHA256.txt",
+        "licenses\\mersenne_twister.txt",
+        "licenses\\bignumbers.txt",
+        "licenses\\gpl2.txt"
+      ]
+    }
+  ],
+  "notices": [
+    { "name": "Aardwolf client package", "texts": ["COPYING.txt"] },
+    {
+      "name": "MUSHclient 5.07",
+      "texts": ["licenses\\MUSHclient.txt", "licenses\\mushclient_readme.txt"]
+    },
+    { "name": "FIGlet", "texts": ["licenses\\FIGlet.txt"] },
+    { "name": "LuaJSON", "texts": ["licenses\\JSON.txt", "licenses\\LuaJSON.txt"] },
+    { "name": "Lua Colors", "texts": ["licenses\\Lua Colors.txt"] },
+    { "name": "LuaCOM", "texts": ["licenses\\LuaCOM.txt"] },
+    { "name": "LuaSocket", "texts": ["licenses\\LuaSocket.txt"] },
+    { "name": "LuaSec", "texts": ["licenses\\LuaSec.txt"] },
+    { "name": "LPeg", "texts": ["licenses\\LPeg.txt"] }
+  ],
+  "client": {
+    "target": "aardwolf",
+    "title": "Aardwolf",
+    "world": "worlds\\Aardwolf.mcl",
+    "skipPlugins": [
+      "universal_text_to_speech.xml",
+      "SAPI.xml",
+      "Automatic_Backup.xml",
+      "aard_package_update_checker.xml",
+      "plugin_list.xml",
+      "plugin_summary.xml"
+    ],
+    "maskTypingDefault": true,
+    "icon": "favicon.ico"
+  },
+  "proxy": { "listen": "127.0.0.1:8741", "address": "aardmud.org:4000" }
+}
