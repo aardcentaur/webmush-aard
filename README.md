@@ -8,6 +8,8 @@ most MUSHclient aliases, triggers, timers, Lua scripts, and plugins run in it
 out of the box. WebMUSH runs on any modern version of Chrome, Edge, Firefox,
 Ladybird, or Safari, on any operating system, without installing anything.
 
+![WebMUSH Aardwolf Edition in Firefox, showing the Aardwolf client package's communication log, main output, ASCII map, character stats, continent map, and health bars](docs/screenshot.png)
+
 What works:
 
 - Most of the Aardwolf client package, including the Aardwolf mapper

@@ -65,6 +65,7 @@ test("git ignores none of the repository's own files", () => {
     "webmush.commit",
     ".gitignore",
     "tests/rules.test.mjs",
+    "docs/screenshot.png",
   ];
   assert.deepEqual(ignored(own), []);
 });
