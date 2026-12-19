@@ -90,8 +90,9 @@ test("the client's and the relay's settings", () => {
   assert.equal(c.maskTypingDefault, true);
   // The relay's configuration is made with one of Aardwolf's own addresses, so
   // a first run needs nothing filled in.
-  assert.deepEqual(Object.keys(rules.proxy).sort(), ["address", "listen"]);
-  assert.equal(rules.proxy.listen, "127.0.0.1:8741");
+  const { listen, address, webAccess = [], ...others } = rules.proxy;
+  assert.deepEqual(others, {});
+  assert.equal(listen, "127.0.0.1:8741");
   const aardwolf = [
     "aardwolf.org:23",
     "aardwolf.org:4000",
@@ -102,9 +103,14 @@ test("the client's and the relay's settings", () => {
     "aardmud.org:7777",
   ];
   assert.ok(
-    aardwolf.includes(rules.proxy.address),
-    `"proxy.address" is ${rules.proxy.address}, which is not one of ${aardwolf.join(", ")}`,
+    aardwolf.includes(address),
+    `"proxy.address" is ${address}, which is not one of ${aardwolf.join(", ")}`,
   );
+  // The sites plugins may ask, if any: a list of HTTPS addresses.
+  assert.ok(Array.isArray(webAccess));
+  for (const site of webAccess) {
+    assert.match(site, /^https:\/\/[^\s/]+\//, `"proxy.webAccess": ${site}`);
+  }
 });
 
 test("the binary's defaults carry the rules file's client settings, unchanged", () => {
@@ -145,7 +151,7 @@ test("the binary's defaults carry the rules file's client settings, unchanged", 
   // The relay's address and the MUD's are built in, so the binary runs on the
   // computer it is on with no configuration file.
   assert.deepEqual(
-    d.relay,
+    { listen: d.relay.listen, address: d.relay.address },
     { listen: rules.proxy.listen, address: rules.proxy.address },
     "the binary's defaults do not carry the rules file's relay address and MUD address",
   );

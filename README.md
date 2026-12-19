@@ -24,7 +24,7 @@ What does not work:
 - VBScript, JScript, Perl, or any other scripting language implemented via
   Windows Script Host in MUSHclient
 - Windows-only features like DLLs and COM objects
-- Scripts and plugins that reach out to websites
+- Downloading files from scripts (e.g., autoupdating plugins or downloading soundpacks)
 - MUSHclient's chat and UDP functions, and spell checking
 
 ## Requirements
