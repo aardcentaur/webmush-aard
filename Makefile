@@ -16,10 +16,10 @@
 #                         reads only that tree's files, never the clone's
 #                         working files
 #   WEBMUSH=<folder>      another checkout of the stock repository to export
-#                         from, in place of the clone, used as it is
+#                         from, in place of the clone, used as is
 #   WEBMUSH_URL=<url>     where `make external` clones the stock repository
 #                         from (default https://github.com/aardcentaur/webmush)
-#   STOCK_TREE=<folder>   that stock tree as it is, in place of the export:
+#   STOCK_TREE=<folder>   that stock tree as is, in place of the export:
 #                         for trying stock work that is not committed yet
 #
 # The targets:
@@ -108,7 +108,7 @@ endif
 NEED_PIN = if [ -z "$(PIN)" ]; then \
 	  echo "webmush.commit does not name a stock commit: put the stock repository's full" >&2; \
 	  echo "commit hash (64 hex digits, as \`git rev-parse HEAD\` prints it there) in" >&2; \
-	  echo "webmush.commit, or give STOCK_TREE=<folder> to use a stock tree as it is." >&2; \
+	  echo "webmush.commit, or give STOCK_TREE=<folder> to use a stock tree as is." >&2; \
 	  echo "Nothing was built." >&2; \
 	  exit 2; \
 	fi
@@ -157,7 +157,7 @@ else
 	  echo "STOCK_TREE=$(STOCK_TREE) is not a stock WebMUSH tree (no Makefile or bundle builder)." >&2; \
 	  exit 2; \
 	fi
-	@echo "stock tree: $(TREE) (as it is, STOCK_TREE)"
+	@echo "stock tree: $(TREE) (STOCK_TREE)"
 endif
 
 check: stock-tree
@@ -170,7 +170,7 @@ check: stock-tree
 # setup in the clone, each step leaving alone what is already there (the npm
 # packages are installed again only when package-lock.json is newer than
 # they are). None of that with CHECK=1, or when WEBMUSH or STOCK_TREE names
-# a stock checkout: that is someone's working copy, used as it is. Then the
+# a stock checkout: that is someone's working copy, used as is. Then the
 # Aardwolf client package, with the stock tree's fetch tool.
 external:
 ifeq ($(CHECK)$(STOCK_TREE)$(filter-out $(CLONE),$(WEBMUSH)),)
